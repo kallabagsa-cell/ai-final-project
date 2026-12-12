@@ -194,3 +194,18 @@ def test_월별_비교표는_행이_없으면_안내문을_찍는다(capsys):
     main.월별_비교표_출력하기([], 설정)
     출력 = capsys.readouterr().out
     assert "비교할 행이 없습니다" in 출력
+
+
+# ── feat ④: 결과를 CSV 로 내보내기 ──────────────────────────────────
+
+def test_결과_저장하기는_분류별_집계를_새_CSV_로_쓰고_경로를_돌려준다(tmp_path):
+    경로 = str(tmp_path / "결과.csv")
+    돌려받은_경로 = main.결과_저장하기(표본, 설정, 경로)
+    assert 돌려받은_경로 == 경로
+    with open(경로, encoding="utf-8-sig", newline="") as f:
+        줄들 = list(csv.reader(f))
+    assert 줄들 == [
+        ["분류", "합계(시간)", "건수", "최댓값(시간)"],
+        ["낮잠", "8", "2", "5"],
+        ["밤잠", "7", "1", "7"],
+    ]
